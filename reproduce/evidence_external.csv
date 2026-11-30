@@ -1,0 +1,13 @@
+file,bytes,sha256,note
+Ishigami_thesis_files/Ishigami_refactor_donn_x1.ipynb,1724325,b868efb81feabd152168d5af2284e6eb4bbd3db63a8af071d207d92c81adc456,sha256sum on Carol's computer 2026-11-07; Ishigami experiment (E-5 deferred)
+Ishigami_thesis_files/Ishigami_refactor_donn_x2.ipynb,1521537,ca3ec9fff32773d30e760ff5301dc694fda96b6a90fca7dfac5ab3d66d70ce97,sha256sum on Carol's computer 2026-11-07; incomplete (5 in-range runs)
+Ishigami_thesis_files/Ishigami_refactor_donn_x2_old.ipynb,1859138,38cfe7558801865bffa69490657031bbfee7e190d9e41eb57446366a3e52cbb4,sha256sum on Carol's computer 2026-11-07; byte-identical to the (1) and (2) copies
+Ishigami_thesis_files/Ishigami_refactor_donn_x2_old(1).ipynb,1859138,38cfe7558801865bffa69490657031bbfee7e190d9e41eb57446366a3e52cbb4,identical copy of Ishigami_refactor_donn_x2_old.ipynb
+Ishigami_thesis_files/Ishigami_refactor_donn_x2_old(2).ipynb,1859138,38cfe7558801865bffa69490657031bbfee7e190d9e41eb57446366a3e52cbb4,identical copy of Ishigami_refactor_donn_x2_old.ipynb
+Ishigami_thesis_files/Ishigami_refactor_donn_x3.ipynb,1694274,8a9d360ae84784cda5bcd1b5ee6d8e33bdaae5bcee74ff5187a1bb3f9a27be89,sha256sum on Carol's computer 2026-11-07
+Ishigami_thesis_files/ishigami_Refactor_bnn_x3.ipynb,1370629,34ab2af3ff6359a13f6415a445899ffa55348a3a74336ad2f04a036305434002,sha256sum on Carol's computer 2026-11-07; not used in the thesis
+Ishigami_thesis_files/ishigami_Refactor_denn_x1.ipynb,1615146,64a1d096b0be6d8948228ce63a19d8b6ee2d13db37e8bb593b65351ed8ce7cf7,sha256sum on Carol's computer 2026-11-07; not used in the thesis
+Ishigami_thesis_files/ishigami_Refactor_denn_x2.ipynb,1715634,28d2200e016b1154c3f0421397675c04b8497b41bb24cfd333ebb434fffaec34,sha256sum on Carol's computer 2026-11-07; not used in the thesis
+Ishigami_thesis_files/ishigami_Refactor_denn_x3.ipynb,1525888,41bb784fb47defcb7fc3f9a05ff848ed0a70519c846ea751193c6ab6984f0fd3,sha256sum on Carol's computer 2026-11-07; not used in the thesis
+Ishigami_thesis_files/ishigami_Refactor_mcdnn_x1.ipynb,1689442,35b54f327de25c4165741eb3c8fa3e7270e6daaff5237cddb8baff4fcdf651bb,sha256sum on Carol's computer 2026-11-07; not used in the thesis
+Ishigami_thesis_files/ishigami_Refactor_snn_x1.ipynb,1694409,6b0249349602b8140945e3ac1994cce33eb6bedab216314101f91df97f1e8572,sha256sum on Carol's computer 2026-11-07; not used in the thesis

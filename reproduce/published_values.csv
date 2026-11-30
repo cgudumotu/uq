@@ -1,0 +1,40 @@
+model,test_set,n_points,metric,mean,sd,source
+snn,full,200,coverage_95,63.45,2.98,Table 1 (Table 32: 63.45)
+snn,in_range,140,coverage_95,65.92857,2.82211,Table 11 (Table 32: 65.92)
+snn,out_of_range,60,coverage_95,48.0,7.4461026346,Table 21 (Table 32: 47.99)
+donn,full,200,coverage_95,89.05,1.60,Table 2 (Table 32: 89.05)
+donn,in_range,140,coverage_95,85.42857,2.39472,Table 12 (Table 32: 85.42)
+donn,out_of_range,60,coverage_95,97.0,3.0550504633,Table 22 (Table 32: 97.0)
+bnn,full,200,coverage_95,13.30,1.93,Table 4 (Table 32: 13.3)
+bnn,in_range,140,coverage_95,8.57143,1.49830,Table 13 (Table 32: 8.57)
+bnn,out_of_range,60,coverage_95,21.16666667,5.22015325,Table 23 (Table 32: 21.16)
+mcdo,full,200,coverage_95,52.15,5.62,Table 3 (Table 32: 52.15)
+mcdo,in_range,140,coverage_95,41.35714286,3.77221312,Table 14 (Table 32: 41.35)
+mcdo,out_of_range,60,coverage_95,72.5,14.0089257261,Table 24 (Table 32: 72.49)
+denn,full,200,coverage_95,59.70,5.64,Table 5 (Table 32: 59.7)
+denn,in_range,140,coverage_95,36.21428571,5.46836916,Table 15 (Table 32: 36.21)
+denn,out_of_range,60,coverage_95,88.16666667,7.79779171,Table 25 (Table 32: 88.16)
+snn,full,200,mse_test,0.147,0.007,Table 33 (Table 1: 0.15 +/- 0.01)
+donn,full,200,mse_test,0.143,0.005,Table 33 (Table 2: 0.14 +/- 0.01)
+bnn,full,200,mse_test,0.352,0.008,Table 33 (Table 4: 0.35 +/- 0.00)
+mcdo,full,200,mse_test,0.198,0.034,Table 33 (Table 3 prints 0.08 +/- 0.04: a training loss; E-7)
+denn,full,200,mse_test,0.154,0.012,Table 33 (Table 5: 0.15 +/- 0.01)
+snn,in_range,140,mse_test,0.19324,0.00418,Table 11
+donn,in_range,140,mse_test,0.19174,0.00326,Table 12
+bnn,in_range,140,mse_test,0.48145,0.00401,Table 13
+mcdo,in_range,140,mse_test,0.06006342,0.02179311,Table 14 (a training-loss quantity; E-7)
+denn,in_range,140,mse_test,0.19602973,0.00538736,Table 15
+snn,out_of_range,60,mse_test,0.0452937839,0.0109889721,Table 21
+donn,out_of_range,60,mse_test,0.0344926826,0.0090462407,Table 22
+bnn,out_of_range,60,mse_test,0.72485390,0.02756487,Table 23
+mcdo,out_of_range,60,mse_test,0.0591994509,0.0147806966,Table 24 (a training-loss quantity; E-7)
+denn,out_of_range,60,mse_test,0.04208901,0.00761948,Table 25
+snn,full,200,nll_test,0.34,0.26,Table 1 (Gaussian testing loss)
+donn,full,200,nll_test,0.17,0.20,Table 2 (Gaussian testing loss)
+denn,full,200,nll_test,0.33,0.20,Table 5 (Gaussian testing loss)
+snn,in_range,140,nll_test,0.47483,0.14047,Table 11
+donn,in_range,140,nll_test,0.54542,0.06535,Table 12
+denn,in_range,140,nll_test,0.56581709,0.10409399,Table 15
+snn,out_of_range,60,nll_test,-0.1756547209,0.3454323542,Table 21
+donn,out_of_range,60,nll_test,-0.5929539728,0.4480709839,Table 22
+denn,out_of_range,60,nll_test,-0.28755668,0.36232470,Table 25

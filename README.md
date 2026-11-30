@@ -148,11 +148,10 @@ way. Predict, then evaluate.
 
 The author's master's thesis (*Uncertainty Quantification in Deep Neural Networks*, CSULB, 2024)
 computed a deep operator neural network's total standard deviation as `√std(μ) + √mean(σ²)`
-instead of `√(var(μ) + mean(σ²))`. The bands came out about 1.9× too wide, and the thesis's
+instead of `√(var(μ) + mean(σ²))`. The bands came out about 1.6× too wide, and the thesis's
 headline result (89.05% coverage of a "95%" band) followed from that error. Coverage alone could
 not catch it: wider bands always catch more points. [ERRATA.md](https://github.com/cgudumotu/uq/blob/main/ERRATA.md) lists every affected
-table. It is a draft while the corrected numbers are regenerated; a `reproduce/` folder will
-rebuild them with one command.
+table with its corrected numbers, and the `reproduce/` folder rebuilds them with one command.
 
 ## API
 

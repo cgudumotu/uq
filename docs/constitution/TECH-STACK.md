@@ -40,7 +40,9 @@ uq/
     report.py         evaluate and CalibrationReport: composes metrics, explains (MATH-4, 7)
     models/           M2 only, PyTorch extra (MODEL-1..4)
   tests/
-  reproduce/          published DONN computation + regeneration command (REPRO-1..5); not packaged
+  reproduce/          the five notebooks ported and run with seeds, published and corrected;
+                      EVIDENCE.md, DEVIATIONS.md, provenance/, published_values.csv, output/
+                      (REPRO-1..5, ADR-0006); not packaged
   legacy/notebooks/   stripped copies of the original notebooks (REPRO-5)
   docs/constitution/  MISSION.md, TECH-STACK.md, ROADMAP.md
   docs/decisions/     ADRs
@@ -86,11 +88,12 @@ reproduce ─► uqcalibrate            src ─X─► reproduce
 | core | `numpy>=1.24` | `pip install uqcalibrate` |
 | extra `torch` (M2) | `torch` | `pip install "uqcalibrate[torch]"` |
 | dev | pytest, pytest-cov, ruff | `uv sync` (development only) |
-| reproduce | torch, scipy, pandas, matplotlib, seaborn: what Refactor_donn.ipynb imports (ADR-0001) | `uv sync --group reproduce`; repository only, never in the wheel |
+| reproduce | torch (CPU build, via the `pytorch-cpu` index), scipy, pandas, matplotlib, nbformat, blitz-bayesian-pytorch==0.2.8 (ADR-0006) | `uv sync --group reproduce`; repository only, never in the wheel |
 
 No SciPy in the core: the only special function M1 needs is the normal quantile, which the
-standard library provides. Exact versions of the reproduce group are pinned once the published
-computation runs (REPRO-4).
+standard library provides. The exact versions the erratum's numbers were produced with are
+recorded by the run itself in reproduce/output/environment.json (REPRO-4); the group pins only
+blitz, whose releases are rare and whose layers define the thesis BNN.
 
 ## 5. Testing standards
 
@@ -193,3 +196,10 @@ only option there.
   absolute README links), and the publishing mechanics (Trusted Publishing, environments with
   Carol as required reviewer, tag/version check, commit-pinned actions). Replaces "ADR in M2":
   the decision is recorded here and in docs/RELEASING.md.
+- **2026-11-07, amendment 6 (ADR-0006).** §3 and §4: reproduce/ now holds one port of each of
+  the five notebooks (Carol, 2026-11-02: re-run all five with the corrected σ), so the reproduce
+  group restores `blitz-bayesian-pytorch` (the thesis BNN) and adds nbformat (the evidence
+  freezer); seaborn is not needed (plots are drawn with matplotlib from saved samples). The CPU
+  build of PyTorch comes from the `pytorch-cpu` index declared in pyproject.toml, so `uv sync
+  --group reproduce` never downloads CUDA libraries. pytest gains `pythonpath = ["."]` so the
+  port's checks (tests/test_repro_port.py, marker `repro`) can import reproduce/.

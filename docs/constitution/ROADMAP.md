@@ -1,6 +1,7 @@
 # ROADMAP — uqcalibrate
 
-**Status:** DRAFT constitution v1 · 2026-09-30 · amended the same day (Amendment log) · awaiting Carol's approval
+**Status:** DRAFT constitution v1 · 2026-09-30 · amended through 2026-11-07 (Amendment log) · awaiting Carol's approval
+**Where things stand (2026-11-07):** 0.1.0 is on TestPyPI, not yet on PyPI (waits for Carol's line-by-line review). The 2026-10-07 deadline passed with the package shipped to TestPyPI and the erratum track parked for the 2026-10-12 lecture; the erratum track resumed on 2026-11-02 and its M1 items landed on 2026-11-07 (below).
 **Legend:** ✅ done · 🔄 in progress · 📋 planned · ⏸ waiting on a decision (MISSION §9 or below)
 
 Every item names the MISSION rules it serves. Update this file whenever an item changes state.
@@ -72,14 +73,36 @@ copies are byte-identical, so one is used), Thesis_PyPi/UQ_DNN_Thesis.pdf.
   `compare` (MODEL-5a): 105 tests, 100% coverage.
 - ✅ README v1 draft with a real example report. 2026-09-30. ⏸ Carol's line-by-line review of
   everything above.
-- 📋 Evidence manifest, provenance extraction, stripped legacy copies (REPRO-5). 10-03.
-- 📋 Published values transcribed from the PDF into reproduce/published_values.csv (REPRO-5d).
-  10-03.
-- 📋 reproduce/published/: faithful, seeded port of Refactor_donn; DEVIATIONS.md (REPRO-3,
-  REPRO-4). 10-03.
-- 📋 Reproduction of the published DONN numbers (REPRO-2 as decided). 10-03.
-- 📋 Corrected DONN numbers along the correction ladder (ERRATA E-1). 10-03.
-- 📋 ERRATA.md E-1 complete, other items PENDING. ⏸ Carol approves every number and claim. 10-03.
+- ✅ Evidence frozen (REPRO-5): reproduce/EVIDENCE.md with the SHA-256 of the 5 notebooks, the
+  12 Ishigami notebooks and the PDF (hashed on Carol's computer and again on the copies), stripped
+  copies in legacy/notebooks/, saved outputs in reproduce/provenance/ (P-08). 2026-11-07.
+- ✅ Published values transcribed from the PDF into reproduce/published_values.csv with their
+  tables (REPRO-5d): coverage, test MSE and test NLL for every model and test set. 2026-11-07.
+- ✅ reproduce/: one seeded port of each of the five notebooks (thesis_data, thesis_models,
+  thesis_train, thesis_predict, sigma, run_all, compare, plot_bands); DEVIATIONS.md with 12
+  documented deviations; `python -m reproduce all` (REPRO-1, REPRO-3, REPRO-4; ADR-0006).
+  2026-11-07.
+- ✅ Reproduction of the published DONN numbers (REPRO-2b): 89.45 ± 1.23 / 85.93 ± 1.75 /
+  96.83 ± 2.54 against 89.05 / 85.43 / 97.00, all within one standard error of the difference.
+  The four other ports also land within 3 SE of Table 32. 2026-11-07.
+- ✅ Corrected DONN numbers along the correction ladder (ERRATA E-1), on the same 30 trained
+  models: rung 2 (σ by total_std) 64.50 / 67.36 / 62.50; rung 3 (±1.96σ) 63.65 / 66.43 / 60.83;
+  rung 4 (test noise from the training law, P-05) 87.55 / 94.86 / 69.83. Output in
+  reproduce/output/ (runs.csv, summary.csv, comparison.md, figures/). 2026-11-07.
+- ✅ Corrected σ (rung 2) for the four other models on the published test sets, like for like
+  with the DONN (Carol's run matrix of 2026-11-02): SNN 60.85 / 67.50 / 52.83, DENN 62.45 /
+  68.21 / 57.33, BNN (epistemic only) 14.95 / 8.14 / 24.67, MCDO (epistemic only) 50.10 / 42.07 /
+  67.00. 2026-11-07.
+- ✅ Verification: a second run of two seeds replays bit for bit; all 180 coverages recounted
+  independently (a torch transcription of the notebook line, and uqcalibrate.coverage for the
+  corrected band) with zero difference. 2026-11-07.
+- 📋 ERRATA.md E-1 to E-4 numbers and the findings. ⏸ Carol approves every number and claim
+  (proposed text in the chat of 2026-11-07, not yet in the file).
+- 📋 New finding to decide (⏸ Carol): Tables 4, 31 and 33 report the Bayesian network's ELBO
+  loss (data term plus KL weight) as its MSE; the re-run's ELBO is 0.187 ± 0.028 (train) and
+  0.348 ± 0.003 (test), matching the printed 0.19 and 0.35, while the MSE of its mean prediction
+  is 0.147 ± 0.003, in line with the other models. The notebook never computes an MSE for the BNN
+  (Refactor_bnn.ipynb cell 12). Candidate E-9.
 
 **Exit criteria:** MISSION §8 all checked.
 
@@ -93,9 +116,11 @@ copies are byte-identical, so one is used), Thesis_PyPi/UQ_DNN_Thesis.pdf.
 - ✅ `compare()` and `ModelComparison` in the core (MATH-4, MODEL-3, MODEL-5a; P-09). 2026-09-30.
 - 📋 `train_and_compare()` (MODEL-5, MODEL-6; G6): trains, scales, then calls `compare`. 10-05.
   Adds about half a day to M2; the PyPI upload remains the item that slips first.
-- 📋 Corrected reruns of Tables 1–34 and the figures (REPRO-1). The published computation is
-  re-run for the DONN only (REPRO-3, ADR-0001). ⏸ P-06 (DATA-4) for Table 34, whose notebook is
-  lost. 10-05.
+- 🔄 Corrected reruns of Tables 1–34 and the figures (REPRO-1). Coverage, band width, NLL and
+  test MSE for Tables 1–5, 11–15, 21–25 and 32–33 are in reproduce/output/ (2026-11-07, rung 2;
+  the per-run tables 6–10, 16–20, 26–30 are rows of runs.csv). The published computation is re-run
+  for all five models as a port check; only the DONN's is binding (REPRO-3, ADR-0006). ⏸ P-06
+  (DATA-4) for Table 34, whose notebook is lost; deferred by Carol on 2026-10-07.
 - 📋 ERRATA.md complete. ⏸ Carol approves every number and claim. 10-06.
 - ✅ 0.1.0 release preparation: CHANGELOG, author metadata, absolute README links, publish
   workflow, docs/RELEASING.md; `twine check --strict` passes; the source distribution's own
@@ -108,9 +133,12 @@ copies are byte-identical, so one is used), Thesis_PyPi/UQ_DNN_Thesis.pdf.
   and Windows.
 - ✅ TestPyPI and PyPI accounts created, two-factor authentication on in both (Carol,
   2026-09-30). The name `uqcalibrate` had no releases on PyPI or TestPyPI on 2026-09-30.
-- 📋 Carol: pending publishers on TestPyPI and PyPI, and the `testpypi` and `pypi` GitHub
-  environments with her as required reviewer (docs/RELEASING.md, part 1). 09-30.
-- 📋 0.1.0 on TestPyPI. ⏸ Carol approves in GitHub. 09-30 or 10-01.
+- ✅ Pending publishers on TestPyPI and PyPI; `testpypi` and `pypi` GitHub environments with
+  Carol as required reviewer, administrator bypass off, and `pypi` limited to `v*` tags
+  (Carol, 2026-09-30).
+- ✅ 0.1.0 on TestPyPI (2026-09-30; run approved by Carol). A clean install from TestPyPI
+  works: version 0.1.0, author Carol Gudumotu, license MIT, nine public names, and the README
+  example reproduces.
 - 📋 0.1.0 on PyPI, after Carol's line-by-line review. ⏸ Carol approves in GitHub. 10-02.
 - 📋 0.2.0 on TestPyPI, then PyPI. ⏸ Carol approves each. 10-06 and 10-07; first item to slip.
 
@@ -133,6 +161,9 @@ ADRs live in docs/decisions/.
 - ADR-0003 (2026-09-30, accepted): validate once at the public boundary; private metric kernels.
 - ADR-0004 (2026-09-30, accepted): normal quantiles from the standard library; Wilson intervals.
 - ADR-0005 (2026-09-30, accepted): the NLL is computed through standardized residuals.
+- ADR-0006 (2026-11-07, proposed): one port of each notebook under reproduce/, scored at every
+  rung of the ladder on the same trained models; the other models' published formulas kept only
+  as a port check. Supersedes part of ADR-0001. ⏸ Carol accepts, and decides on the check.
 
 ## Amendment log
 
@@ -163,3 +194,11 @@ ADRs live in docs/decisions/.
   the models ship as 0.2.0; the PyPI upload of 0.1.0 waits for her line-by-line review; the
   PyPI author is "Carol Gudumotu" with no email. Release preparation done the same day; the
   pending publishers and GitHub environments moved to 09-30.
+- **2026-09-30, amendment 10.** Release setup done and 0.1.0 published to TestPyPI; the PyPI
+  upload of 0.1.0 waits only for Carol's line-by-line review.
+- **2026-11-07, amendment 11.** The erratum track resumed on 2026-11-02 with Carol's decisions
+  (location inside uq/, the full ladder for the DONN and the σ fix for the other four, P-05, P-07,
+  P-08 as proposed, runs in the cloud; MISSION amendment 10). The M1 reproduction items are done
+  and dated; the E-1 to E-4 numbers wait for Carol's approval before they enter ERRATA.md; a new
+  candidate item (the BNN's ELBO printed as MSE) is listed for her decision; ADR-0006 added as
+  proposed. The status line records that the 2026-10-07 deadline passed with 0.1.0 on TestPyPI.

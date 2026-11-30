@@ -1,0 +1,33 @@
+{
+ "date_utc": "2026-11-07T06:07:48Z",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v310-x86_64-with-glibc2.39",
+ "torch": "2.15.0+cpu",
+ "numpy": "2.5.4",
+ "pandas": "3.1.0",
+ "uqcalibrate": "0.1.0",
+ "models": [
+  "snn",
+  "donn",
+  "denn",
+  "bnn",
+  "mcdo"
+ ],
+ "runs_per_test_set": 10,
+ "seed_base": 0,
+ "corrected_test_seed": 1,
+ "reproduce_sources_sha256": {
+  "__init__.py": "b07527616aefce3dd87f446e4ef5f770a9b582539ecf321ae90d3d106aa5e21b",
+  "__main__.py": "ab1bbee71bc69cd9cc303639346eb3edbfc124e4df3b94ce8bbb9d7fd2281add",
+  "compare.py": "d1e12363ed3872917ad809b65ccff8fdcfeb0b41804ee7d1ef916da924f2bd5c",
+  "freeze_evidence.py": "0d7462c522fa0febb0135e5dc0f59499ca3a7d8b453e2df68e7e194287549197",
+  "plot_bands.py": "4cc92d880aeaa95fdf0be522699731f88086fe663853fc872148ec8f008fb0bf",
+  "run_all.py": "8f6561e40d9d5120f0601b3d6974dcebcb64034e14498dbde4a37256f4bc5e5d",
+  "sigma.py": "1972d03d69c2a4c1bf2b591d4c30dd0ad273cd797ce4c60f77966f6aad5598ef",
+  "thesis_data.py": "ad87aec8b1f3ec5458fd1179cd6450bef68e57cf32fd43cf901087a4765f4c81",
+  "thesis_models.py": "8a3c5dae5d3019ebb7011ac5f691e799abf0084b2d395b145fb663f40ba11b94",
+  "thesis_predict.py": "169619c850a491893f9d6d71ba7b1bea1049d7f9f927435c53b75738677f8361",
+  "thesis_train.py": "aeb1aed769e35d90d8125e52253d7bd9d037473fb76d8533ac55c4df6158992b"
+ },
+ "blitz-bayesian-pytorch": "0.2.8"
+}

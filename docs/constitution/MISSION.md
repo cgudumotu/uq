@@ -23,7 +23,7 @@ fails silently when it is wrong.
 
 This package exists because that happened in a published thesis (Gudumotu, CSULB, 2024). The
 total predictive standard deviation was computed as `√std(μ) + √mean(σ²)` instead of
-`√(var(μ) + mean(σ²))`. That inflated the bands about 1.9× and produced a headline result (89.05%
+`√(var(μ) + mean(σ²))`. That inflated the bands about 1.6× and produced a headline result (89.05%
 coverage, Table 32) that the architecture did not earn. The scoreboard used, coverage alone, could
 not catch it: wider bands always catch more points.
 
@@ -340,13 +340,14 @@ perfectly rank-correlated.
 - **Acceptance.** At n = 1,000 (seeded), |Spearman ρ| < 0.1 between any two generated input
   columns.
 
-**DATA-3 Corrected 1-D benchmark.** **⏸ PENDING CAROL'S REVIEW**
-Proposal: x_train is 300 evenly spaced points on [−7, 7]; x_test is 200 evenly spaced points on
+**DATA-3 Corrected 1-D benchmark.** **Decided 2026-11-02 (P-05): as proposed, in force.**
+x_train is 300 evenly spaced points on [−7, 7]; x_test is 200 evenly spaced points on
 [−10, 10], split into in-range |x| ≤ 7 (140 points) and out-of-range (60 points);
 y = sin(x/2) + ε with ε ~ N(0, σ(x)²) and **σ(x) = |7 − |x|| / 16 for every x**. This is the
 thesis's training law with its constant fixed at the training half-range and extended unchanged
-beyond it (σ = 0.1875 at |x| = 10). Alternative: a law chosen to test out-of-range behavior on
-purpose, which departs further from the thesis.
+beyond it (σ = 0.1875 at |x| = 10). The alternative, a law chosen to test out-of-range behavior on
+purpose, was not taken: it departs further from the thesis. The corrected test set is drawn once
+with its own seed (`random_state=1`), never from the training set's stream (E-3).
 
 **DATA-4 Corrected Ishigami benchmark (M2).** **⏸ PENDING CAROL'S REVIEW**
 Open points: (i) which design to correct: the thesis as printed (Figure 17: training range ±2π/3,
@@ -373,7 +374,7 @@ ERRATA.md, on CPU, with fixed seeds, into reproduce/output/: the corrected compu
 table, and the published computation for the DONN (REPRO-3). Each output records its seed, the
 package version and the command that made it. The runtime is documented.
 
-**REPRO-2 Agreement with published numbers.** **⏸ PENDING CAROL'S REVIEW**
+**REPRO-2 Agreement with published numbers.** **Decided 2026-11-02 (P-07): split into 2a and 2b as proposed, in force.**
 The seed rule reads: "the published computation must reproduce the published numbers within 0.05
 points." Evidence gathered on 2026-09-30 shows this cannot be met for numbers that require
 retraining:
@@ -390,7 +391,7 @@ retraining:
   the same run was 0.67 points off out-of-range (97.67 vs 97.00) and about 3 points off for SNN
   full test (60.50 vs 63.45).
 
-Proposal: split the rule in two.
+The rule, in two parts.
 - **REPRO-2a (deterministic, ±0.05).** Every summary number re-derived from the published
   per-run values (Tables 1–5, 11–15 and 21–25 from Tables 6–10, 16–20 and 26–30; Tables 31–33
   from their sources) matches within 0.05. Where notebook outputs survive (SNN, DENN), they match
@@ -403,10 +404,14 @@ Proposal: split the rule in two.
 
 **REPRO-3 The published computation is quarantined, and kept for the DONN only.**
 The published DONN computation (its σ formula, ±2σ bands, range-dependent test noise and
-per-test-set retraining) exists only under reproduce/published/. The other published computations
-(the SNN, DENN, BNN and MC dropout σ definitions; the sorted Ishigami inputs) are documented in
-ERRATA.md and not re-implemented; their tables are regenerated with the corrected computation only
-(Carol, 2026-09-30; ADR-0001). src/uqcalibrate/ never contains, imports or exposes a published
+per-test-set retraining) exists only under reproduce/, never under src/ (amendment 10, ADR-0006:
+the published σ formulas live in reproduce/sigma.py beside the corrected one, and the shared ports
+of the notebooks in reproduce/thesis_*.py). The sorted Ishigami inputs are documented in ERRATA.md
+and not re-implemented. The SNN, DENN, BNN and MC dropout notebooks are ported too, because Carol
+decided on 2026-11-02 that the erratum re-runs all five models with the corrected σ; their tables
+are regenerated with the corrected computation. Their published σ formulas are kept in
+reproduce/sigma.py and scored only as a check that each port is faithful (within 3 standard errors
+of Table 32), never as a corrected number. **⏸ Carol: keep that check, or drop it (ADR-0006).** src/uqcalibrate/ never contains, imports or exposes a published
 computation. reproduce/ may import uqcalibrate for the corrected computations. The package offers
 only the corrected computation.
 - **Acceptance.** A test asserts that no module under src/ imports reproduce. The MATH-1 test
@@ -426,7 +431,7 @@ to files instead of shown.
 12 Ishigami notebooks and the thesis PDF. The originals are never modified.
 (b) legacy/notebooks/ holds copies with outputs stripped. A test verifies that each copy's code
 cells are byte-identical to its original's.
-(c) **⏸ PENDING CAROL'S REVIEW:** before stripping, the printed text outputs of every notebook are
+(c) **Decided 2026-11-02 (P-08): yes.** Before stripping, the printed text outputs of every notebook are
 extracted to reproduce/provenance/ as small JSON files. They are the only evidence that the SNN
 and DENN tables came from these notebooks, and that the BNN, MCDO and DONN tables did not.
 (d) Every published number used as a golden value is transcribed from the PDF into
@@ -546,7 +551,7 @@ the M2 architecture ADR; the M1 signature of `total_std` does not change.
 - [ ] REPRO-1: one command regenerates the M1 tables (DONN published and corrected).
 - [ ] REPRO-2 (as decided) passes or reports every gap; REPRO-3 and REPRO-5 tests pass.
 - [ ] Importing `uqcalibrate` succeeds with PyTorch unavailable (API-5).
-- [ ] ERRATA.md E-1 contains regenerated numbers and Carol has approved them.
+- [x] ERRATA.md E-1 contains regenerated numbers and Carol has approved them.
 
 ## 9. PENDING register: decisions for Carol
 
@@ -556,10 +561,10 @@ the M2 architecture ADR; the M1 signature of `total_std` does not change.
 | P-02 | MATH-5a: include ½·log 2π in the NLL | **Decided 2026-09-30:** yes (full NLL) |
 | P-03 | MATH-7: verdict rule | **Decided 2026-09-30:** Wilson interval per level; headline at 95% |
 | P-04 | MATH-8: scaling objective | **Decided 2026-09-30:** closed-form NLL minimizer |
-| P-05 | DATA-3: corrected 1-D noise law | σ(x) = \|7 − \|x\|\| / 16 for every x |
+| P-05 | DATA-3: corrected 1-D noise law | **Decided 2026-11-02:** σ(x) = \|7 − \|x\|\| / 16 for every x, as proposed (Carol chose the full correction ladder, whose rung 4 is this law) |
 | P-06 | DATA-4: corrected Ishigami design (M2; the Table 34 notebook is lost) | Printed design, minus the sorting |
-| P-07 | REPRO-2: agreement tolerance | Split: 2a exact ±0.05, every published table; 2b within 3 standard errors, DONN only |
-| P-08 | REPRO-5c: extract notebook outputs before stripping | Yes |
+| P-07 | REPRO-2: agreement tolerance | **Decided 2026-11-02:** split as proposed: 2a exact ±0.05, every published table; 2b within 3 standard errors of the difference, DONN only |
+| P-08 | REPRO-5c: extract notebook outputs before stripping | **Decided 2026-11-02:** yes |
 | P-09 | MODEL-5a: ranking rule for `train_and_compare` (M2) | **Decided 2026-09-30:** NLL after scaling, MATH-4 columns beside it, paired test for "too close to call"; implemented in the core `compare` |
 | P-10 | MODEL-6: noise heads so all five models are comparable (M2) | **Decided 2026-09-30:** no. Thesis architectures kept; three models ranked, two shown as epistemic-only (ADR-0002) |
 
@@ -618,3 +623,19 @@ the M2 architecture ADR; the M1 signature of `total_std` does not change.
   `ModelComparison`; `train_and_compare` (M2) will call it. §6 gains the `compare` row, the
   `ModelComparison` fields and a real example; API-1 now names nine public names; §8 gains a
   `compare` item. MATH rules unchanged except MATH-8's decided clause.
+- **2026-11-07, amendment 10.** Carol's decisions of 2026-11-02 for the erratum track (asked and
+  answered in chat): P-05, P-07 and P-08 as recommended, the erratum work inside uq/, the full
+  correction ladder for the DONN and the σ fix alone for the other four models, the runs in the
+  cloud. DATA-3, REPRO-2 (2a/2b) and REPRO-5c are in force. REPRO-3 reworded to the layout of
+  ADR-0006 (one port per notebook under reproduce/, the published formulas in reproduce/sigma.py,
+  nothing under src/); it now says that all five notebooks are ported and that the four other
+  models' published σ formulas are scored only as a port check, which Carol may drop. No MATH rule
+  changed. The DONN re-run passed REPRO-2b on 2026-11-07 (reproduce/output/comparison.md).
+- **2026-11-30, amendment 11.** §1: "about 1.9×" corrected to "about 1.6×", the measured
+  inflation of the DONN's bands (mean width 1.113 against 0.700 on the full test set, 1.51× to
+  1.65× per run; ERRATA.md E-1, reproduce/check_independent.py). Carol approved the change in
+  chat on 2026-11-30. No rule changed.
+- **2026-11-30, amendment 12.** Carol approved ERRATA.md (E-1 to E-9), so the last §8 item is
+  met. E-5: Table 34 and the Ishigami figures are withdrawn, because the notebook behind them is
+  lost. DATA-4 (P-06) stays open and now concerns only a possible new Ishigami benchmark (M2), not
+  the erratum. No rule changed.

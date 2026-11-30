@@ -1,0 +1,614 @@
+[
+ {
+  "cell": 0,
+  "code_cell": 0,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Collecting blitz-bayesian-pytorch\n  Downloading blitz_bayesian_pytorch-0.2.8-py3-none-any.whl (48 kB)\n\u001b[?25l     \u001b[90m\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u001b[0m \u001b[32m0.0/48.4 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K     \u001b[90m\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u001b[0m \u001b[32m48.4/48.4 kB\u001b[0m \u001b[31m2.0 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\n\u001b[?25hRequirement already satisfied: torch>=1.7.0 in /usr/local/lib/python3.10/dist-packages (from blitz-bayesian-pytorch) (2.1.0+cu118)\nRequirement already satisfied: torchvision>=0.5.0 in /usr/local/lib/python3.10/dist-packages (from blitz-bayesian-pytorch) (0.16.0+cu118)\nRequirement already satisfied: numpy in /usr/local/lib/python3.10/dist-packages (from blitz-bayesian-pytorch) (1.23.5)\nRequirement already satisfied: scikit-learn>=0.22.2 in /usr/local/lib/python3.10/dist-packages (from blitz-bayesian-pytorch) (1.2.2)\nRequirement already satisfied: pillow>=7.1 in /usr/local/lib/python3.10/dist-packages (from blitz-bayesian-pytorch) (9.4.0)\nRequirement already satisfied: scipy>=1.3.2 in /usr/local/lib/python3.10/dist-packages (from scikit-learn>=0.22.2->blitz-bayesian-pytorch) (1.11.3)\nRequirement already satisfied: joblib>=1.1.1 in /usr/local/lib/python3.10/dist-packages (from scikit-learn>=0.22.2->blitz-bayesian-pytorch) (1.3.2)\nRequirement already satisfied: threadpoolctl>=2.0.0 in /usr/local/lib/python3.10/dist-packages (from scikit-learn>=0.22.2->blitz-bayesian-pytorch) (3.2.0)\nRequirement already satisfied: filelock in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (3.13.1)\nRequirement already satisfied: typing-extensions in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (4.5.0)\nRequirement already satisfied: sympy in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (1.12)\nRequirement already satisfied: networkx in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (3.2.1)\nRequirement already satisfied: jinja2 in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (3.1.2)\nRequirement already satisfied: fsspec in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (2023.6.0)\nRequirement already satisfied: triton==2.1.0 in /usr/local/lib/python3.10/dist-packages (from torch>=1.7.0->blitz-bayesian-pytorch) (2.1.0)\nRequirement already satisfied: requests in /usr/local/lib/python3.10/dist-packages (from torchvision>=0.5.0->blitz-bayesian-pytorch) (2.31.0)\nRequirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.10/dist-packages (from jinja2->torch>=1.7.0->blitz-bayesian-pytorch) (2.1.3)\nRequirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib/python3.10/dist-packages (from requests->torchvision>=0.5.0->blitz-bayesian-pytorch) (3.3.2)\nRequirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.10/dist-packages (from requests->torchvision>=0.5.0->blitz-bayesian-pytorch) (3.4)\nRequirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.10/dist-packages (from requests->torchvision>=0.5.0->blitz-bayesian-pytorch) (2.0.7)\nRequirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.10/dist-packages (from requests->torchvision>=0.5.0->blitz-bayesian-pytorch) (2023.7.22)\nRequirement already satisfied: mpmath>=0.19 in /usr/local/lib/python3.10/dist-packages (from sympy->torch>=1.7.0->blitz-bayesian-pytorch) (1.3.0)\nInstalling collected packages: blitz-bayesian-pytorch\nSuccessfully installed blitz-bayesian-pytorch-0.2.8\n"
+ },
+ {
+  "cell": 4,
+  "code_cell": 4,
+  "output_type": "execute_result",
+  "text": "<matplotlib.collections.PathCollection at 0x7b9ac0a2d1e0>",
+  "mime_types": [
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 4,
+  "code_cell": 4,
+  "output_type": "display_data",
+  "text": "<Figure size 640x480 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 5,
+  "code_cell": 5,
+  "output_type": "execute_result",
+  "text": "<matplotlib.collections.PathCollection at 0x7b9abe93e3b0>",
+  "mime_types": [
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 5,
+  "code_cell": 5,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 6,
+  "code_cell": 6,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 7,
+  "code_cell": 7,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 114\nPercentage of data points within the 95% confidence interval: 56.99999999999999\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 115\nPercentage of data points within the 95% confidence interval: 57.49999999999999\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 106\nPercentage of data points within the 95% confidence interval: 53.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 125\nPercentage of data points within the 95% confidence interval: 62.5\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 122\nPercentage of data points within the 95% confidence interval: 61.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 98\nPercentage of data points within the 95% confidence interval: 49.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 125\nPercentage of data points within the 95% confidence interval: 62.5\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 119\nPercentage of data points within the 95% confidence interval: 59.5\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 139\nPercentage of data points within the 95% confidence interval: 69.5\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 131\nPercentage of data points within the 95% confidence interval: 65.5\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 1000x600 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "    Training Loss  Testing Loss  Mean Squared Training Error  \\\n1       -1.178836      0.357380                     0.042090   \n2       -0.858003      0.170474                     0.125140   \n3       -1.371973      0.610962                     0.052332   \n4       -1.281536      0.695946                     0.046568   \n5       -0.776804      0.386962                     0.118358   \n6       -1.291193      0.256823                     0.033338   \n7       -1.565394     -0.000039                     0.013349   \n8       -1.335790      0.236151                     0.040695   \n9       -1.077567      0.156780                     0.076736   \n10      -1.239270      0.391719                     0.035548   \n\n    Mean Squared Testing Error  % of points in Confidence Interval  \n1                     0.161552                                57.0  \n2                     0.142090                                57.5  \n3                     0.178544                                53.0  \n4                     0.165603                                62.5  \n5                     0.147133                                61.0  \n6                     0.145112                                49.0  \n7                     0.140443                                62.5  \n8                     0.139997                                59.5  \n9                     0.141558                                69.5  \n10                    0.142396                                65.5  \nMean of Gausiann Training Loss of 10 runs  -1.1976366543769834\nStandard Deviation of Gausiann Training Loss of 10 runs  0.22571475106602154\nMean of Gausiann Testing Loss of 10 runs  0.3263158323787726\nStandard Deviation of Gausiann Testing Loss of 10 runs  0.19976639143554656\nMean of MSE Training of 10 runs  0.05841533662751317\nStandard Deviation of MSE Training of 10 runs  0.03510213905267122\nMean of MSE Testing of 10 runs  0.15044282901172457\nStandard Deviation of MSE Testing of 10 runs  0.012668322361803862\nMean of percentage of 95% conf interval for 10 runs in data 59.7\nStandard Deviation of percentage of 95% conf interval for 10 runs in data  5.6444663166680344\nResults summary saved to denn_summary_em.txt\nNumber of data points within the 95% confidence interval: 55\nPercentage of data points within the 95% confidence interval: 91.66666666666666\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 51\nPercentage of data points within the 95% confidence interval: 85.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 53\nPercentage of data points within the 95% confidence interval: 88.33333333333333\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 53\nPercentage of data points within the 95% confidence interval: 88.33333333333333\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 57\nPercentage of data points within the 95% confidence interval: 95.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 42\nPercentage of data points within the 95% confidence interval: 70.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 60\nPercentage of data points within the 95% confidence interval: 100.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 56\nPercentage of data points within the 95% confidence interval: 93.33333333333333\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 53\nPercentage of data points within the 95% confidence interval: 88.33333333333333\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 49\nPercentage of data points within the 95% confidence interval: 81.66666666666667\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 1000x600 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "    Training Loss  Testing Loss  Mean Squared Training Error  \\\n1       -1.024920     -0.554558                     0.075849   \n2       -1.285310      0.226445                     0.067142   \n3       -1.324307     -0.327886                     0.056549   \n4       -1.604183     -0.179851                     0.036606   \n5       -1.326032     -0.593945                     0.044594   \n6       -1.037136     -0.471368                     0.096516   \n7       -0.947205     -0.588224                     0.064112   \n8       -1.100065     -0.462580                     0.041595   \n9       -1.228275     -0.463372                     0.050493   \n10      -1.420457      0.539772                     0.033743   \n\n    Mean Squared Testing Error  % of points in Confidence Interval  \n1                     0.038692                           91.666667  \n2                     0.046037                           85.000000  \n3                     0.054252                           88.333333  \n4                     0.042767                           88.333333  \n5                     0.030335                           95.000000  \n6                     0.040201                           70.000000  \n7                     0.032862                          100.000000  \n8                     0.049630                           93.333333  \n9                     0.035329                           88.333333  \n10                    0.050785                           81.666667  \nMean of Gausiann Training Loss of 10 runs  -1.2297888946533202\nStandard Deviation of Gausiann Training Loss of 10 runs  0.1932809897207839\nMean of Gausiann Testing Loss of 10 runs  -0.2875566809810698\nStandard Deviation of Gausiann Testing Loss of 10 runs  0.36232469956517843\nMean of MSE Training of 10 runs  0.05671989731490612\nStandard Deviation of MSE Training of 10 runs  0.01860107078647556\nMean of MSE Testing of 10 runs  0.042089007887989284\nStandard Deviation of MSE Testing of 10 runs  0.007619481180293513\nMean of percentage of 95% conf interval for 10 runs in data 88.16666666666666\nStandard Deviation of percentage of 95% conf interval for 10 runs in data  7.797791710193055\nResults summary saved to denn_summary_em_oodd.txt\nNumber of data points within the 95% confidence interval: 51\nPercentage of data points within the 95% confidence interval: 36.42857142857142\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 63\nPercentage of data points within the 95% confidence interval: 45.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 49\nPercentage of data points within the 95% confidence interval: 35.0\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 51\nPercentage of data points within the 95% confidence interval: 36.42857142857142\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 43\nPercentage of data points within the 95% confidence interval: 30.714285714285715\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 51\nPercentage of data points within the 95% confidence interval: 36.42857142857142\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 46\nPercentage of data points within the 95% confidence interval: 32.857142857142854\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 46\nPercentage of data points within the 95% confidence interval: 32.857142857142854\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 41\nPercentage of data points within the 95% confidence interval: 29.28571428571429\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "Number of data points within the 95% confidence interval: 66\nPercentage of data points within the 95% confidence interval: 47.14285714285714\n"
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 400x400 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "display_data",
+  "text": "<Figure size 1000x600 with 1 Axes>",
+  "mime_types": [
+   "image/png",
+   "text/plain"
+  ]
+ },
+ {
+  "cell": 13,
+  "code_cell": 13,
+  "output_type": "stream",
+  "name": "stdout",
+  "text": "    Training Loss  Testing Loss  Mean Squared Training Error  \\\n1       -1.244226      0.544657                     0.053169   \n2       -1.363079      0.586457                     0.041676   \n3       -1.044131      0.403063                     0.104523   \n4       -0.800960      0.557484                     0.121203   \n5       -0.943581      0.662173                     0.103500   \n6       -1.175942      0.433733                     0.052131   \n7       -1.082729      0.721318                     0.066045   \n8       -1.580060      0.453690                     0.019253   \n9       -1.010149      0.603089                     0.068375   \n10      -1.594930      0.692507                     0.025270   \n\n    Mean Squared Testing Error  % of points in Confidence Interval  \n1                     0.192696                           36.428571  \n2                     0.196222                           45.000000  \n3                     0.194654                           35.000000  \n4                     0.189198                           36.428571  \n5                     0.207207                           30.714286  \n6                     0.188837                           36.428571  \n7                     0.193567                           32.857143  \n8                     0.197699                           32.857143  \n9                     0.202529                           29.285714  \n10                    0.197689                           47.142857  \nMean of Gausiann Training Loss of 10 runs  -1.1839785659313202\nStandard Deviation of Gausiann Training Loss of 10 runs  0.2502104757866074\nMean of Gausiann Testing Loss of 10 runs  0.5658170924170149\nStandard Deviation of Gausiann Testing Loss of 10 runs  0.1040939887271203\nMean of MSE Training of 10 runs  0.06551449317485095\nStandard Deviation of MSE Training of 10 runs  0.03276239182526486\nMean of MSE Testing of 10 runs  0.196029727657636\nStandard Deviation of MSE Testing of 10 runs  0.005387356142853084\nMean of percentage of 95% conf interval for 10 runs in data 36.21428571428571\nStandard Deviation of percentage of 95% conf interval for 10 runs in data  5.468369155835201\nResults summary saved to denn_summary_em_idd.txt\n"
+ }
+]
