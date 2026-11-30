@@ -7,7 +7,7 @@ minor release (0.2.0) may still change the public API.
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-11-30
 
 The NumPy core. Three arrays in (true values, predicted means, predicted standard deviations), a
 verdict out. NumPy is the only dependency.

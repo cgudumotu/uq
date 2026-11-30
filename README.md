@@ -36,8 +36,7 @@ OVERCONFIDENT: 95% promised, 65.0% delivered.
 pip install uqcalibrate
 ```
 
-Until the first release reaches PyPI, install from GitHub:
-`pip install git+https://github.com/cgudumotu/uq`.
+The latest code on `main`: `pip install git+https://github.com/cgudumotu/uq`.
 
 Python 3.10 or newer. The only dependency is NumPy.
 
@@ -116,8 +115,12 @@ are shown, but not ranked against models that report total uncertainty.
 ```python
 result = uqc.compare(
     y_test,
-    {"deep ensemble": (mean_a, s_a * std_a), "single network": (mean_b, s_b * std_b)},
-    epistemic_only={"MC dropout": (mean_c, std_c)},
+    {
+        "simple neural network": (mean_a, s_a * std_a),
+        "deep ensemble neural network": (mean_b, s_b * std_b),
+        "deep operator neural network": (mean_c, s_c * std_c),
+    },
+    epistemic_only={"Monte Carlo dropout neural network": (mean_d, std_d)},
 )
 print(result)
 print(result.best)   # a name, or None when the top two are too close to call
@@ -135,9 +138,13 @@ Epistemic only (bands hold no noise term; not ranked)
    -  Monte Carlo dropout neural network          48.3%        1.76     3.69  OVERCONFIDENT
 ```
 
-That output is real (60 seeded points; the top two models differ only by a 0.9 factor on the
-std, which 60 points cannot tell apart). Apply each model's own `fit_scaling` factor before
-comparing, and compare on data no factor was fitted on.
+That output is real, from a seeded example (`tests/conftest.py`, `honest_predictions`, seed 3,
+60 points): one honest set of predictions whose spread is scaled by 0.5, 1.0 and 0.9, plus a copy
+at 0.35 with no noise term. The labels are the thesis models' names, as `train_and_compare` will
+print them (coming in 0.2.0); here they are only labels, so the ranking says nothing about those
+architectures. The top two differ only by the 0.9 factor, which 60 points cannot tell apart, so no
+winner is named. Apply each model's own `fit_scaling` factor before comparing, and compare on data
+no factor was fitted on.
 
 ## Many input features
 
